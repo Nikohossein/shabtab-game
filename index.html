@@ -5,136 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مرکز اشتراک فایل | FileShare</title>
 
-<!-- Vazir font from CDN -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v33.003/dist/font-face.css">
-<!-- Font Awesome -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <style>
   :root{
-    --purple:#7b2ff7;
-    --blue:#2d6cff;
-    --pink:#ff4d9d;
-    --orange:#ff8a3d;
-    --bg:#0f1024;
-    --card:#1b1d3a;
-    --card-2:#262a52;
-    --text:#f4f5ff;
-    --muted:#a6acd8;
-    --radius:18px;
-    --shadow:0 12px 40px rgba(0,0,0,.35);
+    --purple:#7b2ff7; --blue:#2d6cff; --pink:#ff4d9d; --orange:#ff8a3d;
+    --bg:#0f1024; --card:#1b1d3a; --card-2:#262a52; --text:#f4f5ff; --muted:#a6acd8;
+    --radius:18px; --shadow:0 12px 40px rgba(0,0,0,.35);
     --grad:linear-gradient(135deg,#7b2ff7 0%,#2d6cff 35%,#ff4d9d 70%,#ff8a3d 100%);
   }
-
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{
-    font-family:Vazir,IRANSans,sans-serif;
-    background:var(--bg);
-    color:var(--text);
-    min-height:100vh;
-    line-height:1.7;
-    overflow-x:hidden;
-  }
-
-  /* ===== Animated background blobs ===== */
+  body{font-family:Vazir,IRANSans,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.7;overflow-x:hidden}
   .bg-blobs{position:fixed;inset:0;z-index:-1;overflow:hidden}
-  .bg-blobs span{
-    position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;
-    animation:float 18s ease-in-out infinite;
-  }
+  .bg-blobs span{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:float 18s ease-in-out infinite}
   .bg-blobs span:nth-child(1){width:420px;height:420px;background:#7b2ff7;top:-120px;right:-80px;animation-delay:0s}
   .bg-blobs span:nth-child(2){width:380px;height:380px;background:#2d6cff;bottom:-100px;left:-100px;animation-delay:-4s}
   .bg-blobs span:nth-child(3){width:300px;height:300px;background:#ff4d9d;top:40%;left:55%;animation-delay:-9s}
   .bg-blobs span:nth-child(4){width:260px;height:260px;background:#ff8a3d;top:10%;left:20%;animation-delay:-13s}
-  @keyframes float{
-    0%,100%{transform:translate(0,0) scale(1)}
-    33%{transform:translate(40px,-30px) scale(1.1)}
-    66%{transform:translate(-30px,40px) scale(.95)}
-  }
-
-  /* ===== Header ===== */
-  header{
-    text-align:center;padding:70px 20px 50px;position:relative;
-  }
-  .header-inner{
-    max-width:1100px;margin:0 auto;
-    background:rgba(255,255,255,.04);
-    border:1px solid rgba(255,255,255,.08);
-    backdrop-filter:blur(14px);
-    border-radius:28px;padding:50px 30px;
-    box-shadow:var(--shadow);
-  }
-  .logo{
-    display:inline-flex;align-items:center;gap:14px;
-    font-size:34px;font-weight:800;
-    background:var(--grad);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    margin-bottom:14px;
-  }
-  .logo i{
-    -webkit-text-fill-color:initial;color:#fff;
-    background:var(--grad);-webkit-background-clip:initial;
-    width:54px;height:54px;display:grid;place-items:center;border-radius:16px;
-    animation:pulse 3s ease-in-out infinite;
-  }
-  @keyframes pulse{
-    0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(123,47,247,.5)}
-    50%{transform:scale(1.05);box-shadow:0 0 30px 8px rgba(255,77,157,.4)}
-  }
+  @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.1)}66%{transform:translate(-30px,40px) scale(.95)}}
+  header{text-align:center;padding:70px 20px 50px;position:relative}
+  .header-inner{max-width:1100px;margin:0 auto;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(14px);border-radius:28px;padding:50px 30px;box-shadow:var(--shadow)}
+  .logo{display:inline-flex;align-items:center;gap:14px;font-size:34px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:14px}
+  .logo i{-webkit-text-fill-color:initial;color:#fff;background:var(--grad);-webkit-background-clip:initial;width:54px;height:54px;display:grid;place-items:center;border-radius:16px;animation:pulse 3s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(123,47,247,.5)}50%{transform:scale(1.05);box-shadow:0 0 30px 8px rgba(255,77,157,.4)}}
   .tagline{color:var(--muted);font-size:17px;max-width:680px;margin:0 auto 26px}
   .stats{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:22px}
-  .stat-chip{
-    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
-    padding:10px 18px;border-radius:50px;font-size:14px;color:var(--muted);
-    display:inline-flex;align-items:center;gap:8px;
-  }
+  .stat-chip{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:10px 18px;border-radius:50px;font-size:14px;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
   .stat-chip b{color:#fff;font-weight:700}
   .stat-chip i{color:var(--pink)}
-
-  /* ===== Main container ===== */
   main{max-width:1240px;margin:0 auto;padding:0 20px 80px}
-
-  /* ===== Upload section ===== */
-  .upload-section{
-    background:linear-gradient(135deg,rgba(123,47,247,.12),rgba(255,138,61,.1));
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:var(--radius);padding:34px;margin-bottom:48px;
-    box-shadow:var(--shadow);
-  }
-  .section-title{
-    display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;margin-bottom:24px;
-  }
-  .section-title .dot{
-    width:10px;height:10px;border-radius:50%;background:var(--grad);
-  }
+  .upload-section{background:linear-gradient(135deg,rgba(123,47,247,.12),rgba(255,138,61,.1));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:34px;margin-bottom:48px;box-shadow:var(--shadow)}
+  .section-title{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;margin-bottom:24px}
+  .section-title .dot{width:10px;height:10px;border-radius:50%;background:var(--grad)}
   .upload-form{display:grid;grid-template-columns:1fr 1fr;gap:22px}
   .field{display:flex;flex-direction:column;gap:8px}
   .field.full{grid-column:1/-1}
   .field label{font-size:14px;color:var(--muted);font-weight:600}
   .field label .req{color:var(--pink)}
-  .field input[type=text],
-  .field textarea{
-    width:100%;background:rgba(15,16,36,.6);
-    border:1px solid rgba(255,255,255,.12);color:var(--text);
-    padding:13px 16px;border-radius:12px;font-family:inherit;font-size:15px;
-    transition:all .25s ease;resize:vertical;
-  }
+  .field input[type=text],.field textarea{width:100%;background:rgba(15,16,36,.6);border:1px solid rgba(255,255,255,.12);color:var(--text);padding:13px 16px;border-radius:12px;font-family:inherit;font-size:15px;transition:all .25s ease;resize:vertical}
   .field textarea{min-height:88px}
-  .field input[type=text]:focus,
-  .field textarea:focus{
-    outline:none;border-color:var(--purple);
-    box-shadow:0 0 0 4px rgba(123,47,247,.2);
-    background:rgba(15,16,36,.9);
-  }
-
-  /* Custom file picker */
-  .file-picker{
-    position:relative;display:block;width:100%;cursor:pointer;
-    background:rgba(15,16,36,.6);
-    border:2px dashed rgba(255,255,255,.18);border-radius:14px;
-    padding:26px 20px;text-align:center;transition:all .3s ease;
-  }
+  .field input[type=text]:focus,.field textarea:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 4px rgba(123,47,247,.2);background:rgba(15,16,36,.9)}
+  .file-picker{position:relative;display:block;width:100%;cursor:pointer;background:rgba(15,16,36,.6);border:2px dashed rgba(255,255,255,.18);border-radius:14px;padding:26px 20px;text-align:center;transition:all .3s ease}
   .file-picker:hover{border-color:var(--pink);background:rgba(255,77,157,.08)}
   .file-picker.has-file{border-color:#3ddc84;border-style:solid;background:rgba(61,220,132,.08)}
   .file-picker i{font-size:36px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:8px}
@@ -144,71 +57,28 @@
   .file-picker .fp-name{color:#3ddc84;font-weight:700;font-size:15px;margin-top:6px;word-break:break-all}
   .file-picker input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
   .file-picker .fp-size{font-size:12px;color:var(--muted);margin-top:4px}
-
-  .submit-btn{
-    grid-column:1/-1;justify-self:start;
-    display:inline-flex;align-items:center;gap:10px;
-    background:var(--grad);background-size:200% 200%;
-    color:#fff;border:none;padding:14px 34px;border-radius:12px;
-    font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;
-    transition:all .3s ease;box-shadow:0 8px 24px rgba(123,47,247,.4);
-  }
+  .submit-btn{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:10px;background:var(--grad);background-size:200% 200%;color:#fff;border:none;padding:14px 34px;border-radius:12px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:all .3s ease;box-shadow:0 8px 24px rgba(123,47,247,.4)}
   .submit-btn:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(255,77,157,.5);background-position:100% 50%}
   .submit-btn:active{transform:translateY(-1px)}
-
-  /* Just-uploaded preview card */
-  .preview-card{
-    grid-column:1/-1;margin-top:6px;
-    background:rgba(61,220,132,.08);border:1px solid rgba(61,220,132,.3);
-    border-radius:12px;padding:14px 18px;display:none;align-items:center;gap:12px;
-  }
+  .submit-btn:disabled{opacity:.6;cursor:not-allowed}
+  .preview-card{grid-column:1/-1;margin-top:6px;background:rgba(61,220,132,.08);border:1px solid rgba(61,220,132,.3);border-radius:12px;padding:14px 18px;display:none;align-items:center;gap:12px}
   .preview-card.show{display:flex;animation:slideIn .4s ease}
   .preview-card i{color:#3ddc84;font-size:20px}
   .preview-card span{color:#3ddc84;font-weight:600}
   @keyframes slideIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
-
-  /* ===== Files grid ===== */
-  .files-header{
-    display:flex;justify-content:space-between;align-items:center;
-    flex-wrap:wrap;gap:14px;margin-bottom:24px;
-  }
+  .files-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:24px}
   .files-header .section-title{margin-bottom:0}
   .search-box{position:relative;min-width:240px;flex:1;max-width:340px}
   .search-box i{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
-  .search-box input{
-    width:100%;background:rgba(15,16,36,.6);
-    border:1px solid rgba(255,255,255,.12);color:var(--text);
-    padding:11px 40px 11px 14px;border-radius:50px;font-family:inherit;font-size:14px;
-    transition:all .25s;
-  }
+  .search-box input{width:100%;background:rgba(15,16,36,.6);border:1px solid rgba(255,255,255,.12);color:var(--text);padding:11px 40px 11px 14px;border-radius:50px;font-family:inherit;font-size:14px;transition:all .25s}
   .search-box input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(45,108,255,.2)}
-
-  .files-grid{
-    display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
-    gap:22px;
-  }
-
-  /* File card */
-  .file-card{
-    background:linear-gradient(160deg,var(--card) 0%,var(--card-2) 100%);
-    border:1px solid rgba(255,255,255,.06);
-    border-radius:var(--radius);padding:22px;
-    transition:all .35s cubic-bezier(.2,.8,.2,1);
-    position:relative;overflow:hidden;
-  }
-  .file-card::before{
-    content:"";position:absolute;top:0;right:0;left:0;height:4px;background:var(--grad);
-    opacity:0;transition:opacity .35s;
-  }
+  .files-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+  .file-card{background:linear-gradient(160deg,var(--card) 0%,var(--card-2) 100%);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:22px;transition:all .35s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden}
+  .file-card::before{content:"";position:absolute;top:0;right:0;left:0;height:4px;background:var(--grad);opacity:0;transition:opacity .35s}
   .file-card:hover{transform:translateY(-6px);border-color:rgba(123,47,247,.4);box-shadow:0 20px 50px rgba(123,47,247,.25)}
   .file-card:hover::before{opacity:1}
-
   .card-top{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
-  .file-icon{
-    width:52px;height:52px;flex-shrink:0;border-radius:14px;
-    display:grid;place-items:center;font-size:22px;color:#fff;
-    box-shadow:0 6px 18px rgba(0,0,0,.3);
-  }
+  .file-icon{width:52px;height:52px;flex-shrink:0;border-radius:14px;display:grid;place-items:center;font-size:22px;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3)}
   .ic-img{background:linear-gradient(135deg,#ff8a3d,#ff4d9d)}
   .ic-doc{background:linear-gradient(135deg,#2d6cff,#7b2ff7)}
   .ic-pdf{background:linear-gradient(135deg,#ff4d4d,#ff8a3d)}
@@ -218,153 +88,59 @@
   .ic-code{background:linear-gradient(135deg,#2d6cff,#3ddc84)}
   .ic-txt{background:linear-gradient(135deg,#a6acd8,#7b2ff7)}
   .ic-def{background:linear-gradient(135deg,#7b2ff7,#ff8a3d)}
-
   .card-meta-top{flex:1;min-width:0}
-  .file-name{
-    font-size:16px;font-weight:700;color:#fff;word-break:break-word;
-    line-height:1.4;margin-bottom:4px;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-  }
-  .type-badge{
-    display:inline-flex;align-items:center;gap:5px;
-    background:rgba(123,47,247,.18);color:#c9b5ff;
-    border:1px solid rgba(123,47,247,.3);
-    padding:3px 10px;border-radius:50px;font-size:11px;font-weight:600;
-    text-transform:uppercase;letter-spacing:.5px;
-  }
-
-  .file-desc{
-    color:var(--muted);font-size:13.5px;line-height:1.6;margin-bottom:14px;
-    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
-    min-height:20px;
-  }
-
-  .file-info{
-    display:flex;flex-wrap:wrap;gap:8px 14px;
-    padding:12px 0;border-top:1px solid rgba(255,255,255,.06);
-    border-bottom:1px solid rgba(255,255,255,.06);
-    margin-bottom:14px;font-size:12px;color:var(--muted);
-  }
+  .file-name{font-size:16px;font-weight:700;color:#fff;word-break:break-word;line-height:1.4;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .type-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(123,47,247,.18);color:#c9b5ff;border:1px solid rgba(123,47,247,.3);padding:3px 10px;border-radius:50px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+  .file-desc{color:var(--muted);font-size:13.5px;line-height:1.6;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:20px}
+  .file-info{display:flex;flex-wrap:wrap;gap:8px 14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:14px;font-size:12px;color:var(--muted)}
   .file-info span{display:inline-flex;align-items:center;gap:6px}
   .file-info i{color:var(--pink);font-size:11px}
   .file-info .size i{color:var(--blue)}
   .file-info .date i{color:var(--orange)}
-
   .card-actions{display:flex;gap:10px}
-  .btn{
-    flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;
-    padding:10px 14px;border-radius:10px;font-family:inherit;font-size:13.5px;font-weight:700;
-    cursor:pointer;border:none;transition:all .25s ease;
-  }
+  .btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 14px;border-radius:10px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;border:none;transition:all .25s ease}
   .btn-dl{background:var(--grad);color:#fff;box-shadow:0 4px 14px rgba(123,47,247,.35)}
   .btn-dl:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,77,157,.45)}
   .btn-cmt{background:rgba(255,255,255,.06);color:var(--text);border:1px solid rgba(255,255,255,.12)}
   .btn-cmt:hover{background:rgba(255,255,255,.12);border-color:var(--blue)}
   .btn-del{background:rgba(255,77,77,.12);color:#ff7a7a;border:1px solid rgba(255,77,77,.2);flex:0 0 auto;width:42px}
   .btn-del:hover{background:rgba(255,77,77,.25)}
-
-  /* Comments section inside card */
-  .comments-wrap{
-    max-height:0;overflow:hidden;transition:max-height .4s ease;margin-top:0;
-    border-top:1px solid rgba(255,255,255,.08);
-  }
+  .comments-wrap{max-height:0;overflow:hidden;transition:max-height .4s ease;margin-top:0;border-top:1px solid rgba(255,255,255,.08)}
   .comments-wrap.open{max-height:1500px;margin-top:14px;padding-top:14px}
   .comment-form{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
-  .comment-form input,
-  .comment-form textarea{
-    width:100%;background:rgba(15,16,36,.6);
-    border:1px solid rgba(255,255,255,.12);color:var(--text);
-    padding:10px 12px;border-radius:10px;font-family:inherit;font-size:13.5px;
-    transition:all .25s;
-  }
+  .comment-form input,.comment-form textarea{width:100%;background:rgba(15,16,36,.6);border:1px solid rgba(255,255,255,.12);color:var(--text);padding:10px 12px;border-radius:10px;font-family:inherit;font-size:13.5px;transition:all .25s}
   .comment-form textarea{min-height:64px;resize:vertical}
-  .comment-form input:focus,.comment-form textarea:focus{
-    outline:none;border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,77,157,.18)
-  }
-  .comment-form button{
-    align-self:flex-start;background:linear-gradient(135deg,#ff4d9d,#ff8a3d);
-    color:#fff;border:none;padding:9px 22px;border-radius:10px;
-    font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
-    transition:all .25s;box-shadow:0 4px 14px rgba(255,77,157,.35);
-  }
+  .comment-form input:focus,.comment-form textarea:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,77,157,.18)}
+  .comment-form button{align-self:flex-start;background:linear-gradient(135deg,#ff4d9d,#ff8a3d);color:#fff;border:none;padding:9px 22px;border-radius:10px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:all .25s;box-shadow:0 4px 14px rgba(255,77,157,.35)}
   .comment-form button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(255,77,157,.5)}
-
   .comment-list{display:flex;flex-direction:column;gap:10px;max-height:340px;overflow-y:auto;padding-left:4px}
   .comment-list::-webkit-scrollbar{width:6px}
   .comment-list::-webkit-scrollbar-thumb{background:rgba(123,47,247,.4);border-radius:3px}
-  .comment{
-    background:rgba(15,16,36,.5);border:1px solid rgba(255,255,255,.06);
-    border-radius:10px;padding:10px 12px;
-  }
+  .comment{background:rgba(15,16,36,.5);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:10px 12px}
   .comment-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
   .comment-author{font-weight:700;font-size:13px;color:#fff;display:flex;align-items:center;gap:6px}
   .comment-author i{color:var(--blue);font-size:11px}
   .comment-date{font-size:11px;color:var(--muted)}
   .comment-text{font-size:13px;color:var(--muted);line-height:1.6;word-break:break-word}
   .comments-empty{text-align:center;color:var(--muted);font-size:13px;padding:14px;opacity:.7}
-  .comment-count{
-    display:inline-flex;align-items:center;justify-content:center;
-    min-width:20px;height:18px;padding:0 6px;border-radius:50px;
-    background:var(--pink);color:#fff;font-size:11px;font-weight:700;margin-right:4px;
-  }
-
-  /* Empty state */
-  .empty-state{
-    grid-column:1/-1;text-align:center;padding:70px 20px;
-    color:var(--muted);
-  }
+  .comment-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;padding:0 6px;border-radius:50px;background:var(--pink);color:#fff;font-size:11px;font-weight:700;margin-right:4px}
+  .empty-state{grid-column:1/-1;text-align:center;padding:70px 20px;color:var(--muted)}
   .empty-state i{font-size:64px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:18px}
   .empty-state h3{font-size:20px;color:#fff;margin-bottom:8px;font-weight:700}
   .empty-state p{font-size:14px}
-
-  /* Toast */
-  .toast{
-    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);
-    background:var(--card-2);border:1px solid rgba(255,255,255,.12);
-    color:#fff;padding:14px 24px;border-radius:12px;font-size:14px;
-    box-shadow:var(--shadow);z-index:1000;display:flex;align-items:center;gap:10px;
-    transition:transform .4s cubic-bezier(.2,.8,.2,1);
-  }
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--card-2);border:1px solid rgba(255,255,255,.12);color:#fff;padding:14px 24px;border-radius:12px;font-size:14px;box-shadow:var(--shadow);z-index:1000;display:flex;align-items:center;gap:10px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
   .toast.show{transform:translateX(-50%) translateY(0)}
   .toast i{color:#3ddc84;font-size:18px}
   .toast.error i{color:#ff7a7a}
-
-  /* Footer */
   footer{text-align:center;padding:30px 20px;color:var(--muted);font-size:13px;border-top:1px solid rgba(255,255,255,.05)}
   footer b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-  /* Responsive */
-  @media (max-width:760px){
-    .upload-form{grid-template-columns:1fr}
-    .header-inner{padding:36px 20px}
-    .logo{font-size:26px}
-    .tagline{font-size:15px}
-    .files-grid{grid-template-columns:1fr}
-    .search-box{max-width:100%}
-    main{padding:0 14px 60px}
-  }
-
-  @media (prefers-reduced-motion:reduce){
-    *{animation:none!important;transition:none!important}
-  }
-
-  /* ===== Loading overlay ===== */
-  .loading-overlay{
-    position:fixed;inset:0;background:rgba(15,16,36,.78);
-    backdrop-filter:blur(6px);z-index:2000;
-    display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;
-  }
+  @media (max-width:760px){.upload-form{grid-template-columns:1fr}.header-inner{padding:36px 20px}.logo{font-size:26px}.tagline{font-size:15px}.files-grid{grid-template-columns:1fr}.search-box{max-width:100%}main{padding:0 14px 60px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  .loading-overlay{position:fixed;inset:0;background:rgba(15,16,36,.78);backdrop-filter:blur(6px);z-index:2000;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px}
   .loading-overlay.show{display:flex;animation:fadeIn .2s ease}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-  .loading-overlay .spinner{
-    width:64px;height:64px;border-radius:50%;
-    background:rgba(255,255,255,.06);
-    display:grid;place-items:center;
-    font-size:28px;color:#fff;
-  }
-  .loading-overlay .spinner i{
-    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
-  }
+  .loading-overlay .spinner{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.06);display:grid;place-items:center;font-size:28px;color:#fff}
+  .loading-overlay .spinner i{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .loading-overlay p{color:var(--text);font-size:15px}
 </style>
 </head>
@@ -385,7 +161,6 @@
 </header>
 
 <main>
-  <!-- ===== Upload section ===== -->
   <section class="upload-section">
     <h2 class="section-title"><span class="dot"></span> آپلود فایل جدید</h2>
     <form class="upload-form" id="uploadForm">
@@ -421,7 +196,6 @@
     </form>
   </section>
 
-  <!-- ===== Files listing ===== -->
   <section>
     <div class="files-header">
       <h2 class="section-title"><span class="dot"></span> فایل‌های اشتراک‌گذاری‌شده</h2>
@@ -431,14 +205,12 @@
       </div>
     </div>
 
-    <div class="files-grid" id="filesGrid">
-      <!-- cards injected by JS -->
-    </div>
+    <div class="files-grid" id="filesGrid"></div>
   </section>
 </main>
 
 <footer>
-  ساخته‌شده با <b>HTML & CSS & JavaScript</b> خالص — بدون فریم‌ورک، بدون سرور. فایل‌ها در <b>IndexedDB</b> مرورگر شما به‌صورت امن و محلی ذخیره می‌شوند.
+  ساخته‌شده با <b>HTML & CSS & JavaScript</b> — فایل‌ها روی سرور ذخیره می‌شوند و برای همه قابل مشاهده هستند.
 </footer>
 
 <div class="toast" id="toast">
@@ -446,141 +218,50 @@
   <span id="toastMsg">انجام شد.</span>
 </div>
 
-<!-- Loading overlay shown during async storage operations -->
 <div class="loading-overlay" id="loadingOverlay">
   <div class="spinner"><i class="fa-solid fa-spinner fa-spin"></i></div>
-  <p id="loadingText">در حال ذخیره‌سازی فایل...</p>
+  <p id="loadingText">در حال بارگذاری...</p>
 </div>
 
 <script>
 /* ============================================================
-   State & IndexedDB storage
-   Files are stored as real Blob objects (NOT base64) which
-   avoids the ~5MB localStorage quota and ~33% base64 inflation.
+   API-based storage (works on Fly.io server)
+   No IndexedDB, no localStorage — all files on server.
 ============================================================ */
-const DB_NAME    = 'fileshare_db';
-const DB_VERSION = 1;
-const STORE      = 'files';
-const LEGACY_LS_KEY = 'fileshare_files_v1'; // old localStorage data, auto-migrated
-let files = [];          // in-memory mirror (metadata + comments only; NO blob here)
-let dbPromise = null;
+const API_BASE = ''; // same-origin: https://shabtab-game.fly.dev
+let files = [];
 
-function openDB(){
-  if(dbPromise) return dbPromise;
-  dbPromise = new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB_NAME, DB_VERSION);
-    req.onupgradeneeded = (e) => {
-      const db = e.target.result;
-      if(!db.objectStoreNames.contains(STORE)){
-        db.createObjectStore(STORE, {keyPath: 'id'});
-      }
-    };
-    req.onsuccess = () => resolve(req.result);
-    req.onerror   = () => reject(req.error);
+async function apiGetFiles(){
+  const res = await fetch(`${API_BASE}/api/files`);
+  if(!res.ok) throw new Error('Failed to load files');
+  return await res.json();
+}
+async function apiUpload(formData){
+  const res = await fetch(`${API_BASE}/api/upload`, { method:'POST', body: formData });
+  if(!res.ok) throw new Error('Upload failed');
+  return await res.json();
+}
+async function apiDelete(id){
+  const res = await fetch(`${API_BASE}/api/files/${id}`, { method:'DELETE' });
+  if(!res.ok) throw new Error('Delete failed');
+  return await res.json();
+}
+async function apiAddComment(id, name, text){
+  const res = await fetch(`${API_BASE}/api/files/${id}/comments`, {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ name, text })
   });
-  return dbPromise;
+  if(!res.ok) throw new Error('Comment failed');
+  return await res.json();
 }
 
-function dbPut(record){
-  return openDB().then(db => new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE, 'readwrite');
-    tx.objectStore(STORE).put(record);
-    tx.oncomplete = () => resolve();
-    tx.onerror    = () => reject(tx.error);
-    tx.onabort     = () => reject(tx.error);
-  }));
-}
-
-function dbGet(id){
-  return openDB().then(db => new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE, 'readonly');
-    const req = tx.objectStore(STORE).get(id);
-    req.onsuccess = () => resolve(req.result || null);
-    req.onerror   = () => reject(req.error);
-  }));
-}
-
-function dbAll(){
-  return openDB().then(db => new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE, 'readonly');
-    const req = tx.objectStore(STORE).getAll();
-    req.onsuccess = () => resolve(req.result || []);
-    req.onerror   = () => reject(req.error);
-  }));
-}
-
-function dbDelete(id){
-  return openDB().then(db => new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE, 'readwrite');
-    tx.objectStore(STORE).delete(id);
-    tx.oncomplete = () => resolve();
-    tx.onerror    = () => reject(tx.error);
-  }));
-}
-
-// In-memory `files` array holds metadata + comments only (no blob).
-// The actual file Blob lives in IndexedDB and is fetched on demand for download.
 async function loadFiles(){
   try{
-    const all = await dbAll();
-    files = all.map(r => ({
-      id: r.id, name: r.name, description: r.description,
-      originalName: r.originalName, ext: r.ext, mime: r.mime,
-      size: r.size, uploadedAt: r.uploadedAt,
-      cat: r.cat, catLabel: r.catLabel, catIcon: r.catIcon,
-      comments: r.comments || []
-    })).sort((a,b) => new Date(b.uploadedAt) - new Date(a.uploadedAt));
-    // one-time migration from old localStorage-based data
-    await migrateFromLocalStorage();
+    files = await apiGetFiles();
   }catch(e){
     console.error('loadFiles error:', e);
     files = [];
-  }
-}
-
-// Migrate legacy localStorage records (base64 dataURL) → IndexedDB (Blob)
-async function migrateFromLocalStorage(){
-  let raw;
-  try{ raw = localStorage.getItem(LEGACY_LS_KEY); }catch(e){ return; }
-  if(!raw) return;
-  let legacy = [];
-  try{ legacy = JSON.parse(raw); }catch(e){ legacy = []; }
-  if(!Array.isArray(legacy) || legacy.length === 0) return;
-  const existingIds = new Set(files.map(f => f.id));
-  let migrated = 0;
-  for(const r of legacy){
-    if(existingIds.has(r.id) || !r.dataURL) continue;
-    try{
-      const byteStr = atob(r.dataURL.split(',')[1] || '');
-      const mime = (r.dataURL.indexOf(':') !== -1)
-        ? r.dataURL.substring(r.dataURL.indexOf(':')+1, r.dataURL.indexOf(';'))
-        : (r.mime || 'application/octet-stream');
-      const u8 = new Uint8Array(byteStr.length);
-      for(let i=0;i<byteStr.length;i++) u8[i] = byteStr.charCodeAt(i);
-      const blob = new Blob([u8], {type: mime});
-      await dbPut({
-        id: r.id, name: r.name, description: r.description,
-        originalName: r.originalName, ext: r.ext || '', mime: r.mime || mime,
-        size: r.size || blob.size, blob,
-        uploadedAt: r.uploadedAt || new Date().toISOString(),
-        cat: r.cat || 'def', catLabel: r.catLabel || 'فایل', catIcon: r.catIcon || 'fa-solid fa-file',
-        comments: r.comments || []
-      });
-      migrated++;
-    }catch(err){ console.warn('Skip migrating record', r.id, err); }
-  }
-  if(migrated > 0){
-    // re-load so migrated records appear in `files`
-    const all = await dbAll();
-    files = all.map(r => ({
-      id: r.id, name: r.name, description: r.description,
-      originalName: r.originalName, ext: r.ext, mime: r.mime,
-      size: r.size, uploadedAt: r.uploadedAt,
-      cat: r.cat, catLabel: r.catLabel, catIcon: r.catIcon,
-      comments: r.comments || []
-    })).sort((a,b) => new Date(b.uploadedAt) - new Date(a.uploadedAt));
-    try{ localStorage.removeItem(LEGACY_LS_KEY); }catch(e){}
-    console.log(`Migrated ${migrated} file(s) from localStorage to IndexedDB.`);
   }
 }
 
@@ -612,7 +293,7 @@ function toPersianDigits(input){
 }
 const JALALI_MONTHS = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
 function formatJalali(dateObj){
-  const g = dateObj;
+  const g = new Date(dateObj);
   const [jy, jm, jd] = toJalali(g.getFullYear(), g.getMonth()+1, g.getDate());
   const hh = String(g.getHours()).padStart(2,'0');
   const mm = String(g.getMinutes()).padStart(2,'0');
@@ -624,14 +305,14 @@ function formatJalali(dateObj){
    File helpers
 ============================================================ */
 function formatSize(bytes){
-  if(bytes === 0) return '۰ بایت';
+  if(!bytes || bytes === 0) return '۰ بایت';
   const units = ['بایت','کیلوبایت','مگابایت','گیگابایت','ترابایت'];
   const i = Math.floor(Math.log(bytes)/Math.log(1024));
   const val = (bytes / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 1);
   return toPersianDigits(val) + ' ' + units[i];
 }
 function getFileExt(name){
-  const parts = name.split('.');
+  const parts = (name || '').split('.');
   return parts.length > 1 ? parts.pop().toLowerCase() : '';
 }
 function getFileCategory(ext){
@@ -689,44 +370,25 @@ uploadForm.addEventListener('submit', async e => {
     showToast('وارد کردن نام فایل الزامی است.', true);
     return;
   }
-  // Disable submit button + show loading overlay
   const submitBtn = uploadForm.querySelector('.submit-btn');
   const originalBtnHtml = submitBtn.innerHTML;
   submitBtn.disabled = true;
-  submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> در حال ذخیره...';
-  showLoading('در حال ذخیره‌سازی فایل...');
+  submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> در حال آپلود...';
+  showLoading('در حال آپلود فایل به سرور...');
 
   try{
-    const meta = getFileCategory(getFileExt(currentFile.name));
-    const fileObj = {
-      id: 'f_' + Date.now() + '_' + Math.random().toString(36).slice(2,8),
-      name: fileNameInp.value.trim(),
-      description: fileDescInp.value.trim(),
-      originalName: currentFile.name,
-      ext: getFileExt(currentFile.name),
-      mime: currentFile.type || 'application/octet-stream',
-      size: currentFile.size,
-      blob: currentFile,                 // File is a Blob — stored directly in IndexedDB
-      uploadedAt: new Date().toISOString(),
-      cat: meta.cat,
-      catLabel: meta.label,
-      catIcon: meta.icon,
-      comments: []
-    };
-    await dbPut(fileObj);
-    // update in-memory mirror (without the blob, to keep memory light)
-    files.unshift({
-      id: fileObj.id, name: fileObj.name, description: fileObj.description,
-      originalName: fileObj.originalName, ext: fileObj.ext, mime: fileObj.mime,
-      size: fileObj.size, uploadedAt: fileObj.uploadedAt,
-      cat: fileObj.cat, catLabel: fileObj.catLabel, catIcon: fileObj.catIcon,
-      comments: []
-    });
+    const formData = new FormData();
+    formData.append('file', currentFile);
+    formData.append('name', fileNameInp.value.trim());
+    formData.append('description', fileDescInp.value.trim());
+
+    const newFile = await apiUpload(formData);
+    files.unshift(newFile);
     renderFiles();
     updateStats();
     showPreview();
-    showToast('فایل «' + fileObj.name + '» با موفقیت آپلود شد.');
-    // reset form
+    showToast('فایل «' + newFile.name + '» با موفقیت آپلود شد.');
+
     uploadForm.reset();
     filePicker.classList.remove('has-file');
     filePicker.querySelector('i').className = 'fa-solid fa-cloud-arrow-up';
@@ -735,13 +397,7 @@ uploadForm.addEventListener('submit', async e => {
     currentFile = null;
   }catch(err){
     console.error('Upload failed:', err);
-    let msg = 'خطا در ذخیره‌سازی فایل.';
-    if(err && err.name === 'QuotaExceededError'){
-      msg = 'حافظه مرورگر پر شده است. لطفاً فایل‌های قدیمی را حذف کنید.';
-    }else if(err && err.name === 'UnknownError'){
-      msg = 'مرورگر اجازه ذخیره فایل را نمی‌دهد. حالت خصوصی را غیرفعال کنید.';
-    }
-    showToast(msg, true);
+    showToast('خطا در آپلود فایل. لطفاً دوباره تلاش کنید.', true);
   }finally{
     submitBtn.disabled = false;
     submitBtn.innerHTML = originalBtnHtml;
@@ -774,7 +430,7 @@ function renderFiles(){
   const q = (searchInput.value || '').trim().toLowerCase();
   const list = q
     ? files.filter(f =>
-        f.name.toLowerCase().includes(q) ||
+        (f.name && f.name.toLowerCase().includes(q)) ||
         (f.description && f.description.toLowerCase().includes(q)) ||
         (f.ext && f.ext.includes(q))
       )
@@ -798,17 +454,17 @@ function renderCard(f){
   return `
   <article class="file-card" data-id="${f.id}">
     <div class="card-top">
-      <div class="file-icon ic-${f.cat}"><i class="${f.catIcon}"></i></div>
+      <div class="file-icon ic-${f.cat || 'def'}"><i class="${f.catIcon || 'fa-solid fa-file'}"></i></div>
       <div class="card-meta-top">
         <div class="file-name">${escapeHtml(f.name)}</div>
-        <span class="type-badge"><i class="fa-solid fa-tag"></i> ${escapeHtml(f.catLabel)}${f.ext ? ' · ' + escapeHtml(f.ext) : ''}</span>
+        <span class="type-badge"><i class="fa-solid fa-tag"></i> ${escapeHtml(f.catLabel || 'فایل')}${f.ext ? ' · ' + escapeHtml(f.ext) : ''}</span>
       </div>
     </div>
 
     <div class="file-desc">${f.description ? escapeHtml(f.description) : '<em style="opacity:.5">بدون توضیحات</em>'}</div>
 
     <div class="file-info">
-      <span class="date"><i class="fa-solid fa-calendar-days"></i> ${formatJalali(new Date(f.uploadedAt))}</span>
+      <span class="date"><i class="fa-solid fa-calendar-days"></i> ${formatJalali(f.uploadedAt)}</span>
       <span class="size"><i class="fa-solid fa-database"></i> ${formatSize(f.size)}</span>
       <span><i class="fa-solid fa-comment-dots"></i> ${toPersianDigits(comments.length)} نظر</span>
     </div>
@@ -847,7 +503,7 @@ function renderComments(comments){
     <div class="comment">
       <div class="comment-head">
         <span class="comment-author"><i class="fa-solid fa-user"></i> ${escapeHtml(c.name)}</span>
-        <span class="comment-date">${formatJalali(new Date(c.date))}</span>
+        <span class="comment-date">${formatJalali(c.date)}</span>
       </div>
       <div class="comment-text">${escapeHtml(c.text)}</div>
     </div>
@@ -872,31 +528,21 @@ async function addComment(id){
 
   const file = files.find(f => f.id === id);
   if(!file){ showToast('فایل یافت نشد.', true); return; }
-  if(!file.comments) file.comments = [];
-  const newComment = {
-    id: 'c_' + Date.now(),
-    name: name,
-    text: text,
-    date: new Date().toISOString()
-  };
-  file.comments.push(newComment);
 
-  // Persist updated comments back to IndexedDB record.
-  // We must keep the existing blob intact — fetch full record first.
   try{
-    const full = await dbGet(id);
-    if(!full){ showToast('خطا: رکورد فایل یافت نشد.', true); return; }
-    full.comments = file.comments;
-    await dbPut(full);
+    const updated = await apiAddComment(id, name, text);
+    // use the server-returned record
+    if(updated && updated.comments) file.comments = updated.comments;
+    else {
+      if(!file.comments) file.comments = [];
+      file.comments.push({ id:'c_'+Date.now(), name, text, date:new Date().toISOString() });
+    }
   }catch(err){
-    console.error('addComment persist failed:', err);
-    showToast('خطا در ذخیره نظر. لطفاً دوباره تلاش کنید.', true);
-    // rollback in-memory
-    file.comments.pop();
+    console.error('addComment failed:', err);
+    showToast('خطا در ثبت نظر. لطفاً دوباره تلاش کنید.', true);
     return;
   }
 
-  // Re-render just this card's comment list + the count badge
   const list = document.getElementById('cmtList_' + id);
   if(list) list.innerHTML = renderComments(file.comments);
   const card = filesGrid.querySelector(`.file-card[data-id="${id}"]`);
@@ -904,7 +550,12 @@ async function addComment(id){
     const cmtBtn = card.querySelector('.btn-cmt');
     const existing = cmtBtn.querySelector('.comment-count');
     if(existing){ existing.textContent = toPersianDigits(file.comments.length); }
-    else { const span = document.createElement('span'); span.className='comment-count'; span.textContent = toPersianDigits(file.comments.length); cmtBtn.appendChild(span); }
+    else {
+      const span = document.createElement('span');
+      span.className = 'comment-count';
+      span.textContent = toPersianDigits(file.comments.length);
+      cmtBtn.appendChild(span);
+    }
   }
   nameInp.value = '';
   textInp.value = '';
@@ -915,35 +566,25 @@ async function addComment(id){
 /* ============================================================
    Download & delete
 ============================================================ */
-async function downloadFile(id){
+function downloadFile(id){
   const f = files.find(x => x.id === id);
   if(!f){ showToast('فایل یافت نشد.', true); return; }
-  try{
-    const full = await dbGet(id);
-    if(!full || !full.blob){
-      showToast('فایل در حافظه مرورگر یافت نشد. ممکن است پاک شده باشد.', true);
-      return;
-    }
-    const url = URL.createObjectURL(full.blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = full.originalName || (full.name + (full.ext ? '.' + full.ext : ''));
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(()=> URL.revokeObjectURL(url), 3000);
-    showToast('دانلود فایل «' + f.name + '» آغاز شد.');
-  }catch(err){
-    console.error('Download failed:', err);
-    showToast('خطا در دانلود فایل.', true);
-  }
+  // Trigger native browser download from server
+  const a = document.createElement('a');
+  a.href = `${API_BASE}/api/download/${id}`;
+  a.download = f.originalName || (f.name + (f.ext ? '.' + f.ext : ''));
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  showToast('دانلود فایل «' + f.name + '» آغاز شد.');
 }
+
 async function deleteFile(id){
   const f = files.find(x => x.id === id);
   if(!f) return;
   if(!confirm('آیا از حذف فایل «' + f.name + '» مطمئن هستید؟ این عمل قابل بازگشت نیست.')) return;
   try{
-    await dbDelete(id);
+    await apiDelete(id);
     files = files.filter(x => x.id !== id);
     renderFiles();
     updateStats();
@@ -994,7 +635,6 @@ searchInput.addEventListener('input', renderFiles);
    Init
 ============================================================ */
 (async function init(){
-  // Show loading state while IndexedDB loads
   showLoading('در حال بارگذاری فایل‌ها...');
   try{
     await loadFiles();
